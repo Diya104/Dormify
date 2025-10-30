@@ -45,3 +45,10 @@ const studentSchema = mongoose.Schema({
 });
 
 export default mongoose.model("Complaint", studentSchema);
+//mongoose.model creates a monogoose model
+
+//mongoose.model(modelName, schema)
+//here modelName is name of the model
+// Mongoose will also create a collection in MongoDB automatically.
+// Collection name = lowercase plural of model name
+// Example: "Complaint" → MongoDB collection = complaints

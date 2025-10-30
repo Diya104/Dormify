@@ -1,9 +1,17 @@
+//middleware is a function that runs during the request-response cycle.
+
 import jwt from 'jsonwebtoken'
+// jsonwebtoken -> library used to create and verify JWTs.
 export const JWT_SECRET = process.env.JWT_SECRET_KEY
 
 export const verifyToken = (request, response, next) => {
     const authHeader = request.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
+    //a&&b returns a if a is false else returns b in javascript
+    // The && (logical AND) operator evaluates operands from left to right
+    // and returns the first falsy value it encounters. 
+    // If all operands are truthy, it returns the last operand.
+
     console.log(token);
 
     if (!token) return response.status(401).send("Access Denied: No Token Provided!");
